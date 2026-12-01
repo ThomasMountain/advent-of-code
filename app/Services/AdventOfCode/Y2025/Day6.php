@@ -7,12 +7,13 @@ use App\Services\AdventOfCode\BaseChallenge;
 use Exception;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
+use RuntimeException;
 
 class Day6 extends BaseChallenge implements AdventChallenge
 {
     public function handleStep1(string $input): mixed
     {
-        return "";
+        $cleanedUpArray = [];
         foreach ($this->getLines($input) as $line) {
             $cleanedUpArray = $this->cleanupSpaces($line);
             $data[] = $cleanedUpArray;
@@ -45,99 +46,77 @@ class Day6 extends BaseChallenge implements AdventChallenge
         return array_sum($results);
     }
 
-    public function handleStep2(string $input): int
+    public function handleStep2(string $input): mixed
     {
-        $rows = collect(preg_split('/\R/', trim($input)));
+        $grid = $this->parseGrid($input);
 
-        // Pad to equal width
-        $width = $rows->max(fn($r) => strlen($r));
-        $rows = $rows->map(fn($r) => str_pad($r, $width, ' '));
+        $w = $grid->getWidth();
+        $h = $grid->getHeight();
 
-        $problems = [];
-        $current = [];
-
-        $prevWasEmpty = false;
-
-        // Read columns right-to-left
-        for ($col = $width - 1; $col >= 0; $col--) {
-
-            // Get vertical slice
-            $colValues = [];
-            foreach ($rows as $r) {
-                $colValues[] = $r[$col];
+        // Find blank columns (columns that are all spaces)
+        $isBlank = [];
+        for ($x = 0; $x < $w; $x++) {
+            $blank = true;
+            for ($y = 0; $y < $h; $y++) {
+                $cell = $grid->getCell($x, $y);
+                if ($cell !== ' ' && $cell !== null) { $blank = false; break; }
             }
-
-            $isEmpty = collect($colValues)->every(fn($c) => $c === ' ');
-
-            // Separator rule:
-            if ($isEmpty && $prevWasEmpty) {
-                // End of problem
-                if (!empty($current)) {
-                    $problems[] = $current;
-                    $current = [];
-                }
-            } else {
-                // Part of a problem
-                $current[] = $colValues;
-            }
-
-            $prevWasEmpty = $isEmpty;
+            $isBlank[$x] = $blank;
         }
 
-        // Add last problem
-        if (!empty($current)) {
-            $problems[] = $current;
+        // Group consecutive non-blank columns into problems
+        $groups = [];
+        $inGroup = false;
+        $groupStart = 0;
+        for ($x = 0; $x < $w; $x++) {
+            if (!$isBlank[$x] && !$inGroup) {
+                $inGroup = true;
+                $groupStart = $x;
+            } elseif ($isBlank[$x] && $inGroup) {
+                $groups[] = [$groupStart, $x - 1];
+                $inGroup = false;
+            }
         }
+        if ($inGroup) { $groups[] = [$groupStart, $w - 1]; }
 
-        $total = 0;
+        $grandTotal = 0;
 
-        foreach ($problems as $problemCols) {
+        // Problems are read right-to-left
+        $groups = array_reverse($groups);
 
+        foreach ($groups as [$x0, $x1]) {
+            // operator is the bottom cell of the leftmost column of the group
+            $operator = $grid->getCell($x0, $h - 1);
+
+            // collect columns for this problem, reading columns right-to-left
             $numbers = [];
-            $currentDigits = [];
-            $operator = null;
-
-            foreach ($problemCols as $col) {
-
-                // bottom char might be operator
-                $bottom = trim(end($col));
-
-                if ($bottom === '+' || $bottom === '*') {
-                    // close existing number
-                    if (!empty($currentDigits)) {
-                        $numbers[] = (int) implode('', $currentDigits);
-                        $currentDigits = [];
-                    }
-                    $operator = $bottom;
-                    continue;
+            for ($x = $x1; $x >= $x0; $x--) {
+                // build the column's digits top-to-bottom except the bottom operator row
+                $digits = '';
+                for ($y = 0; $y < $h - 1; $y++) {
+                    $ch = $grid->getCell($x, $y);
+                    if ($ch !== ' ' && $ch !== null) $digits .= $ch;
                 }
+                if ($digits !== '') $numbers[] = intval($digits);
+            }
 
-                // extract digits from the column
-                $digits = preg_replace('/\D/', '', implode('', $col));
-
-                if ($digits !== '') {
-                    // top at left means correct order
-                    $currentDigits[] = $digits;
+            if (count($numbers) === 0) continue;
+            $result = array_shift($numbers);
+            foreach ($numbers as $n) {
+                if ($operator === '+') {
+                    $result += $n;
+                } elseif ($operator === '*') {
+                    $result *= $n;
+                } else {
+                    throw new RuntimeException("Unknown operator '{$operator}' in problem starting at column {$x0}");
                 }
             }
 
-            if (!empty($currentDigits)) {
-                $numbers[] = (int) implode('', $currentDigits);
-            }
-
-            // Apply operator
-            if ($operator === '+') {
-                $value = array_sum($numbers);
-            } else {
-                $value = array_product($numbers);
-            }
-
-            $total += $value;
+            $grandTotal += $result;
         }
 
-        return $total;
+        return $grandTotal;
     }
-
 
     public function cleanupSpaces($line): array
     {
