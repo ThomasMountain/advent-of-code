@@ -1,0 +1,99 @@
+app/Services/AdventOfCode/Y2015/Day4.php
+  s_39230119d43881::t_65c9c75c1b049e 1-28
+app/Services/AdventOfCode/Y2024/Day6.php
+  s_39230119d43881::t_65c9c75c1b049e 1-20
+app/Services/AdventOfCode/Y2026/Day10.php
+  s_39230119d43881::t_b2fb33a57a3558 1-19
+app/Services/AdventOfCode/ChallengeRunner.php
+  s_39230119d43881::t_385206d07f6df8 3,6,8-12,14-20,22-24,26-29,32,37,40,43,45-47,49
+app/Services/AdventOfCode/BaseChallenge.php
+  s_39230119d43881::t_58cd159747ac34 55
+  s_39230119d43881::t_4aca5b1fead128 7,13,18-27
+  s_39230119d43881::t_8bef9419d4123f 28,30-39
+  s_39230119d43881::t_7dbfc207c72232 29
+app/Services/AdventOfCode/Y2026/Day7.php
+  s_39230119d43881::t_b2fb33a57a3558 1-19
+app/Services/AdventOfCode/Y2015/Day1.php
+  s_39230119d43881::t_65c9c75c1b049e 1-30
+README.md
+  s_39230119d43881::t_a96afdd02a7db1 1,3,5,7,9-13,15,17,19-21,23,25,27-30,32,34,36-38,40,42,44
+app/Services/AdventOfCode/Y2026/Day11.php
+  s_39230119d43881::t_b2fb33a57a3558 1-19
+app/Services/AdventOfCode/Y2026/Day4.php
+  s_39230119d43881::t_b2fb33a57a3558 1-19
+app/Services/AdventOfCode/Y2026/Day5.php
+  s_39230119d43881::t_b2fb33a57a3558 1-19
+app/Services/AdventOfCode/Y2026/Day8.php
+  s_39230119d43881::t_b2fb33a57a3558 1-19
+app/Services/AdventOfCode/Y2024/Day3.php
+  s_39230119d43881::t_65c9c75c1b049e 1-40
+app/Services/AdventOfCode/Y2024/Day4.php
+  s_39230119d43881::t_65c9c75c1b049e 1-73
+app/Services/AdventOfCode/Y2015/Day2.php
+  s_39230119d43881::t_65c9c75c1b049e 1-29
+app/Services/AdventOfCode/Y2026/Day2.php
+  s_39230119d43881::t_b2fb33a57a3558 1-19
+app/Services/AdventOfCode/Y2026/Day9.php
+  s_39230119d43881::t_b2fb33a57a3558 1-19
+app/Services/AdventOfCode/Y2026/Day1.php
+  s_39230119d43881::t_b2fb33a57a3558 1-11,16-19,25
+  s_f5df6863316339::t_72d5ea2dc2f4ca 20-22,24
+  s_f5df6863316339::t_2dbaa242b03f3c 15
+  h_9020d7ea6be67c 12-14,23
+database/migrations/2026_12_02_000000_change_results_result_to_string.php
+  s_39230119d43881::t_b0e85b9ddc02e7 1-25
+app/Services/AdventOfCode/Y2024/Day2.php
+  s_39230119d43881::t_65c9c75c1b049e 1-63
+app/Services/AdventOfCode/Y2026/Day6.php
+  s_39230119d43881::t_b2fb33a57a3558 1-19
+app/Services/AdventOfCode/Y2026/Day3.php
+  s_39230119d43881::t_b2fb33a57a3558 1-19
+app/Console/Commands/RunAdventOfCodeChallenge.php
+  s_39230119d43881::t_b07acd6e9f94b4 5,7,15,17-18,20,23-27,29-31,34-35
+app/Services/AdventOfCode/StepResult.php
+  s_39230119d43881::t_385206d07f6df8 1-13
+app/Services/AdventOfCode/Y2026/Day12.php
+  s_39230119d43881::t_b2fb33a57a3558 1-19
+app/Services/AdventOfCode/Y2015/Day5.php
+  s_39230119d43881::t_65c9c75c1b049e 1-33
+app/Services/AdventOfCode/Y2024/Day5.php
+  s_39230119d43881::t_65c9c75c1b049e 1-80
+app/Services/AdventOfCode/Y2025/Day4.php
+  s_39230119d43881::t_0aa7593fa0b3b0 15,36
+tests/Unit/AdventOfCode/SampleAnswersTest.php
+  s_39230119d43881::t_5ffafca56ec14d 1-101,104-109
+  s_39230119d43881::t_0aa7593fa0b3b0 102-103
+app/Services/AdventOfCode/Y2015/Day12.php
+  s_39230119d43881::t_65c9c75c1b049e 1-38
+app/Services/AdventOfCode/Y2024/Day7.php
+  s_39230119d43881::t_65c9c75c1b049e 1-60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fc5d4f41d6bf2a1766b95cc645cdb985ec22ae94",
+  "prompts": {},
+  "humans": {
+    "h_9020d7ea6be67c": {
+      "author": "Tom Mountain <tom.mountain@forgehg.cloud>"
+    }
+  },
+  "sessions": {
+    "s_39230119d43881": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b894f7fe-fc49-4b94-a1d5-912fe67c4a1a",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "Tom Mountain <tom.mountain@forgehg.cloud>"
+    },
+    "s_f5df6863316339": {
+      "agent_id": {
+        "tool": "github-copilot-jetbrains",
+        "id": "1796053550808",
+        "model": "unknown"
+      },
+      "human_author": "Tom Mountain <tom.mountain@forgehg.cloud>"
+    }
+  }
+}
