@@ -12,7 +12,7 @@ class Day4 extends BaseChallenge implements AdventChallenge
     public function handleStep1(string $input): mixed
     {
         $total = 0;
-        $grid = $this->parseGrid($input);
+        $grid = iterator_to_array($this->parseGrid($input));
 
         foreach ($grid as $gridIndex => $line) {
             foreach ($line as $lineIndex => $item) {
@@ -33,7 +33,7 @@ class Day4 extends BaseChallenge implements AdventChallenge
     public function handleStep2(string $input): mixed
     {
         $totalRemoved = 0;
-        $grid = $this->parseGrid($input);
+        $grid = iterator_to_array($this->parseGrid($input));
 
         while(true){
             $removedThisLoop = 0;

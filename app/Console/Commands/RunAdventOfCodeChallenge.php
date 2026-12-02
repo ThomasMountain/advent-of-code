@@ -2,11 +2,9 @@
 
 namespace App\Console\Commands;
 
-use App\Contracts\AdventChallenge;
-use App\Services\AdventOfCode\BaseChallenge;
+use App\Services\AdventOfCode\ChallengeRunner;
 use Illuminate\Console\Command;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Str;
+use InvalidArgumentException;
 
 class RunAdventOfCodeChallenge extends Command
 {
@@ -14,54 +12,26 @@ class RunAdventOfCodeChallenge extends Command
 
     protected $description = 'Runs the advent of code challenge for a specified date';
 
-    public function handle(): void
+    public function handle(ChallengeRunner $runner): int
     {
-        $dayArgument = $this->argument('day');
-        $day = (int)($dayArgument ?? now()->format('d'));
+        $day = (int)($this->argument('day') ?? now()->format('d'));
+        $year = (int)($this->argument('year') ?? now()->format('Y'));
 
-        $yearArgument = $this->argument('year');
-        $year = (int)($yearArgument ?? now()->format('Y'));
-
-        $challengeClassName = "App\\Services\\AdventOfCode\\Y{$year}\\Day{$day}";
-
-        if (!class_exists($challengeClassName)) {
-            $this->error("Challenge not found: {$challengeClassName}");
-            return;
-        }
+        $this->info("--- Running Advent of Code {$year} Day {$day} ---");
 
         try {
-            /** @var BaseChallenge $challenge */
-            $challenge = app($challengeClassName);
-
-            $input = $this->option('sample') ? $challenge->getSampleInput($day, $year) : $challenge->getInput($day, $year);
-
-            $this->info("--- Running Advent of Code {$year} Day {$day} ---");
-
-            $this->info('Starting Step 1...');
-
-            $startTime1 = microtime(true);
-            $step1Answer = $challenge->handleStep1($input);
-
-            $duration1 = microtime(true) - $startTime1;
-
-            $this->info('Step 1 Answer: ' . $step1Answer);
-            $this->comment('Time taken: ' . number_format($duration1 * 1000, 2) . 'ms');
-            $this->newLine();
-
-            $this->info('Starting Step 2...');
-
-            $startTime2 = microtime(true);
-            $step2Answer = $challenge->handleStep2($input);
-
-            $duration2 = microtime(true) - $startTime2;
-
-            $this->info('Step 2 Answer: ' . $step2Answer);
-            $this->comment('Time taken: ' . number_format($duration2 * 1000, 2) . 'ms');
-            $this->newLine();
-
-        } catch (\Exception $e) {
-            $this->error("An error occurred: " . $e->getMessage());
-            $this->error($e->getTraceAsString());
+            $results = $runner->run($year, $day, (bool)$this->option('sample'));
+        } catch (InvalidArgumentException $e) {
+            $this->error($e->getMessage());
+            return self::FAILURE;
         }
+
+        foreach ($results as $result) {
+            $this->info("Step {$result->step} Answer: " . $result->answer);
+            $this->comment('Time taken: ' . number_format($result->milliseconds, 2) . 'ms');
+            $this->newLine();
+        }
+
+        return self::SUCCESS;
     }
 }
