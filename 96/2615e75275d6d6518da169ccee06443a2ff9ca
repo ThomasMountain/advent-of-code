@@ -1,0 +1,32 @@
+app/Services/AdventOfCode/Y2026/Day2.php
+  s_f5df6863316339::t_08a9b00f1840cf 60-63
+  s_f5df6863316339::t_2d44fcaa94171f 96-97
+  s_f5df6863316339::t_102dad751d4fa7 66-75
+  s_f5df6863316339::t_f4a774eecfc583 14
+  s_f5df6863316339::t_acbc48b0a2504f 59
+  h_9020d7ea6be67c 7,13,16,18-53,58,64,76-77,79-92,95,98-99
+  s_f5df6863316339::t_075ba6d836bedc 94
+  s_f5df6863316339::t_b1ae0a9032b9e6 93
+  h_9020d7ea6be67c 15,17,65,78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "962615e75275d6d6518da169ccee06443a2ff9ca",
+  "prompts": {},
+  "humans": {
+    "h_9020d7ea6be67c": {
+      "author": "Tom Mountain <tom.mountain@forgehg.cloud>"
+    }
+  },
+  "sessions": {
+    "s_f5df6863316339": {
+      "agent_id": {
+        "tool": "github-copilot-jetbrains",
+        "id": "1796053550808",
+        "model": "unknown"
+      },
+      "human_author": "Tom Mountain <tom.mountain@forgehg.cloud>"
+    }
+  }
+}
